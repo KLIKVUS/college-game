@@ -125,7 +125,7 @@
                 </div>
             </div>
             @auth
-                @if (Auth::user()->role_id == 1)
+                @if (Auth::user()->role_id == 1 or Auth::user()->role_id == 2)
                     <div class="col-md">
                         <div class="card h-100">
                             <div class="card-header text-bg-danger">Управление балансом</div>
