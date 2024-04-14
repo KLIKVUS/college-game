@@ -23,7 +23,11 @@
                 <tbody class="table-group-divider">
                     @foreach ($colleges_points_rating as $key => $college)
                         <tr>
-                            <td>№{{ $college['name'] }}</td>
+                            <td>
+                                <a href="{{ route('colleges.show', ['college' => $college['id']]) }}">
+                                    №{{ $college['name'] }}
+                                </a>
+                            </td>
                             <td>{{ $college['points'] }}</td>
                             <td>{{ $college['balance']['balance'] }}</td>
                         </tr>
@@ -51,7 +55,11 @@
                 <tbody class="table-group-divider">
                     @foreach ($colleges_points_with_bonus_rating as $key => $college)
                         <tr>
-                            <td>№{{ $college['name'] }}</td>
+                            <td>
+                                <a href="{{ route('colleges.show', ['college' => $college->id]) }}">
+                                    №{{ $college['name'] }}
+                                </a>
+                            </td>
                             <td>{{ $college['points'] }}</td>
                             <td>{{ $college['balance']['balance'] }}</td>
                         </tr>

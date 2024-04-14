@@ -21,7 +21,7 @@
                 <div class="card h-100">
                     <div class="card-header">Информациия о колледже</div>
                     <div class="card-body">
-                        <h1>{{ $college['name'] }}</h1>
+                        <h1>Название: {{ $college['name'] }}</h1>
                         <p>Директор: {{ $college_director_name }}</p>
                         <div class="row g-1">
                             <div class="col-12 col-md-auto">
