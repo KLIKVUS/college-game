@@ -14,7 +14,7 @@ class HomeController extends Controller
         $teams_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/clubs_votes.php')->json();
 
         foreach ($colleges as &$college) {
-            $college['points'] = intval($teams_points[$college['team_id']]);
+            $college['points'] = array_key_exists($college['team_id'], $teams_points) ? intval($teams_points[$college['team_id']]) : 0;
         }
 
         $colleges_points_rating = collect($colleges->toArray())->sortByDesc('points');
