@@ -1,6 +1,7 @@
 @extends('layouts.base')
 
 @props([
+    'college_boss' => [],
     'colleges_points_rating' => [],
     'colleges_points_with_bonus_rating' => [],
     'users' => null,
@@ -35,9 +36,14 @@
                 </tbody>
                 <tfoot class="table-group-divider">
                     <tr class="table-info">
-                        <td>Итоги:</td>
+                        <td>Итоги команд:</td>
                         <td>{{ $colleges_points_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_rating->sum('balance.balance') }}</td>
+                    </tr>
+                    <tr class="table-group-divider table-warning">
+                        <td>{{ $college_boss->name }}</td>
+                        <td>{{ $college_boss->points }}</td>
+                        <td>{{ $college_boss->balance->balance }}</td>
                     </tr>
                 </tfoot>
             </table>
@@ -67,9 +73,14 @@
                 </tbody>
                 <tfoot class="table-group-divider">
                     <tr class="table-info">
-                        <td>Итоги:</td>
+                        <td>Итоги команд:</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') }}</td>
+                    </tr>
+                    <tr class="table-group-divider table-warning">
+                        <td>{{ $college_boss->name }}</td>
+                        <td>{{ $college_boss->points_with_bonus }}</td>
+                        <td>{{ $college_boss->balance->balance }}</td>
                     </tr>
                 </tfoot>
             </table>

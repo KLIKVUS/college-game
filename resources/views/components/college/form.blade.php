@@ -12,7 +12,7 @@
                 
                 <div class="mb-3 col-3">
                     <label for="team_id" class="form-label">ID команды колледжа:</label>
-                    <input type="text" name="team_id" value="{{ old('team_id') ?: $college->name ?? '' }}" class="form-control"
+                    <input type="number" name="team_id" value="{{ old('team_id') ?: $college->name ?? '' }}" class="form-control"
                         id="team_id" required>
                 </div>
 

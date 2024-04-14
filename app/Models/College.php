@@ -15,6 +15,7 @@ class College extends Model
 
     protected $attributes = [
         'active' => true,
+        'boss' => false,
     ];
 
     /**
@@ -26,6 +27,7 @@ class College extends Model
         'active',
         'name',
         'director_id',
+        'boss',
         'team_id',
     ];
 
@@ -36,6 +38,7 @@ class College extends Model
      */
     protected $casts = [
         'active' => 'boolean',
+        'boss' => 'boolean',
     ];
 
     public function balance(): HasOne

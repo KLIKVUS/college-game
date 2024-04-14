@@ -16,6 +16,7 @@ return new class extends Migration
             $table->boolean('active')->default(true);
 
             $table->string('name')->unique();
+            $table->boolean('boss')->default(false);
             $table->integer('team_id');
 
             $table->foreignId('director_id')->constrained('users')->cascadeOnDelete();
