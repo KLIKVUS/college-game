@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('college_balance_log', function (Blueprint $table) {
+            $table->id();
+
+            $table->integer('sum')->nullable(false);
+            $table->text('reason')->nullable(false);
+            $table->integer('operation_type')->nullable(false);
+
+            $table->foreignId('college_id')->constrained('colleges')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users');
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('college_balance_log');
+    }
+};

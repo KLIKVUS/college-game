@@ -1,0 +1,45 @@
+@extends('layouts.base')
+
+@props([
+    'colleges' => null,
+    'teams_points' => null,
+])
+
+@section('page.title', __('Список колледжей'))
+
+@section('content')
+    @if ($colleges)
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            @foreach ($colleges as $college)
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ $college['name'] }}</h5>
+                            <p class="card-text">Директор: {{ $college['director']['name'] }}</p>
+                            <span class="badge text-bg-secondary fs-6">Очки: {{ $teams_points[$college['team_id']] }}</span>
+                            <span class="badge text-bg-secondary fs-6">Очки * бонус: {{ $teams_points[$college['team_id']] + $teams_points[$college['team_id']] * $college->improvementsBonus }}</span>
+                            <span class="badge text-bg-secondary fs-6">Баланс: {{ $college['balance']['balance'] }}</span>
+                        </div>
+                        <a
+                            href="{{ route('colleges.show', ['college' => $college['id']]) }}"
+                            class="card-body text-bg-primary nav-link text-center fw-bold rounded-bottom"
+                        >Подробнее</a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <p>Список пуст ;(</p>
+    @endif
+
+    @auth
+        @if (Auth::user()->role_id == 1)
+            <div class="text-bg-primary rounded text-center mt-4 p-1">
+                <a
+                    href="{{ route('colleges.create') }}"
+                    class="nav-link"
+                >Создать колледж</a>
+            </div>
+        @endif
+    @endauth
+@endsection

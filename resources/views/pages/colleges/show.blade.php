@@ -1,0 +1,202 @@
+@extends('layouts.base')
+
+@props([
+    'college' => null,
+    'college_director_name' => null,
+    'college_balance' => null,
+    'college_improvements_list' => [],
+    'college_improvements_id' => [],
+    'store_products' => [],
+    'college_purchase_id' => [],
+    'team_points' => null,
+])
+
+@section('page.title', $college ? $college['name'] : _('Страница колледжа'))
+
+@section('content')
+    @if ($college)
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">Информациия о колледже</div>
+                    <div class="card-body">
+                        <h1>{{ $college['name'] }}</h1>
+                        <p>Директор: {{ $college_director_name }}</p>
+                        <div class="row g-1">
+                            <div class="col-12 col-md-auto">
+                                <span class="badge text-bg-secondary fs-6 w-100">Очки: {{ $team_points }}</span>
+                            </div>
+                            <div class="col-12 col-md-auto">
+                                <span class="badge text-bg-secondary fs-6 w-100">Очки * бонус: {{ $team_points + $team_points * $college->improvementsBonus }}</span>
+                            </div>
+                            <div class="col=12 col-md-auto">
+                                <span class="badge text-bg-secondary fs-6 w-100">Баланс: {{ $college_balance }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">Улучшения колледжа</div>
+                    <ul class="list-group list-group-flush h-100 justify-content-between">
+                        @foreach ($college_improvements_list as $improvement)
+                            <li class="list-group-item align-items-center h-100">
+                                <div class="row align-items-center h-100">
+                                    <div class="col-auto col-md">
+                                        <p class="mb-0">{{ $improvement['name'] }}</p>
+                                        <small>Даёт боонус x{{ $improvement['points_bonus'] }} к очкам, которые были получены командой.</small>
+                                        <br>
+                                        <small>{{ $improvement['description'] }}</small>
+                                    </div>
+                                    @if (in_array($improvement['id'], $college_improvements_id))
+                                        <div class="col-12 col-md-auto mt-3 mt-md-0">
+                                            <div class="rounded px-3 py-2 text-bg-success w-100">Куплено</div>
+                                        </div>
+                                    @else
+                                        @auth
+                                            @if (Auth::user()->id == $college['director_id'] or Auth::user()->role_id == 1)
+                                                <div class="col-12 col-md-auto mt-3 mt-md-0">
+                                                    <x-form.index
+                                                        :action="route('colleges.improvements.store', [
+                                                            'college' => $college['id'],
+                                                        ])"
+                                                        method="PUT"
+                                                        btnText="Улучшить за {{ $improvement['cost'] }}"
+                                                        btnType="primary"
+                                                    >
+                                                        <input
+                                                            type="hidden"
+                                                            name="improvement_id"
+                                                            value="{{ $improvement['id'] }}"
+                                                        >
+                                                    </x-form.index>
+                                                </div>
+                                            @endif
+                                        @endauth
+                                    @endif
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md">
+                <div class="card h-100">
+                    <div class="card-header">Магазин</div>
+                    <ul class="list-group list-group-flush h-100 justify-content-between">
+                        @foreach ($store_products as $product)
+                            <li class="list-group-item align-items-center h-100">
+                                <div class="row align-items-center h-100">
+                                    <div class="col-auto col-md">
+                                        <p class="mb-0">{{ $product['name'] }}</p>
+                                        <small>{{ $product['description'] }}</small>
+                                    </div>
+                                    @if (in_array($product['id'], $college_purchase_id))
+                                        <div class="col-12 col-md-auto mt-3 mt-md-0">
+                                            <div class="rounded px-3 py-2 text-bg-success w-100">Куплено</div>
+                                        </div>
+                                    @else
+                                        @auth
+                                            @if (Auth::user()->id == $college['director_id'] or Auth::user()->role_id == 1)
+                                                <div class="col-12 col-md-auto mt-3 mt-md-0">
+                                                    <x-form.index
+                                                        :action="route('colleges.purchase.store', [
+                                                            'college' => $college['id'],
+                                                        ])"
+                                                        method="PUT"
+                                                        btnText="Купить за {{ $product['cost'] }}"
+                                                        btnType="primary"
+                                                    >
+                                                        <input
+                                                            type="hidden"
+                                                            name="product_id"
+                                                            value="{{ $product['id'] }}"
+                                                        >
+                                                    </x-form.index>
+                                                </div>
+                                            @endif
+                                        @endauth
+                                    @endif
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+            @auth
+                @if (Auth::user()->role_id == 1)
+                    <div class="col-md">
+                        <div class="card h-100">
+                            <div class="card-header text-bg-danger">Управление балансом</div>
+                            <div class="card-body">
+                                <x-error.list />
+                                <x-form.index
+                                    :action="route('colleges.balance.update', ['college' => $college['id']])"
+                                    method="PUT"
+                                    btnText="Отправить"
+                                    btnType="danger"
+                                >
+                                    <div class="mb-3">
+                                        <label
+                                            for="sum"
+                                            class="form-label"
+                                        >Сумма</label>
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            id="sum"
+                                            name="sum"
+                                            min="1"
+                                        >
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Тип операции</label>
+                                        <select
+                                            class="form-select"
+                                            aria-label="Default select example"
+                                            name="operation_type"
+                                        >
+                                            <option
+                                                selected
+                                                value="0"
+                                            >Начислить</option>
+                                            <option value="1">Списать</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label
+                                            for="reason"
+                                            class="form-label"
+                                        >Причина</label>
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            id="reason"
+                                            name="reason"
+                                        >
+                                        <div class="form-text">Пример: За успешно пройденной задание</div>
+                                    </div>
+                                </x-form.index>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            @endauth
+        </div>
+
+        @auth
+            @if (Auth::user()->role_id == 1)
+                <x-form.index
+                    :action="route('colleges.destroy', ['college' => $college['id']])"
+                    method="DELETE"
+                    btnText="Удалить колледж"
+                    btnType="danger"
+                />
+            @endif
+        @endauth
+    @else
+        <p>Такого колледжа не существует ;(</p>
+        <a href="{{ route('colleges.destroy') }}">К списку колледжей</a>
+    @endif
+@endsection
