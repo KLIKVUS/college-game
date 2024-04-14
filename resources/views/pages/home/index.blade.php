@@ -36,7 +36,7 @@
                 </tbody>
                 <tfoot class="table-group-divider">
                     <tr class="table-info">
-                        <td>Итоги команд:</td>
+                        <td class="fw-bold">Итоги команд:</td>
                         <td>{{ $colleges_points_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_rating->sum('balance.balance') }}</td>
                     </tr>
@@ -73,7 +73,7 @@
                 </tbody>
                 <tfoot class="table-group-divider">
                     <tr class="table-info">
-                        <td>Итоги команд:</td>
+                        <td class="fw-bold">Итоги команд:</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') }}</td>
                     </tr>
