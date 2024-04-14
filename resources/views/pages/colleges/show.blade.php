@@ -27,61 +27,18 @@
                                 <span class="badge text-bg-secondary fs-6 w-100">Студенты: {{ $team_points }}</span>
                             </div>
                             <div class="col-12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Коэффициент: {{ $college->improvementsBonus }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Коэффициент:
+                                    {{ $college->improvementsBonus }}</span>
                             </div>
                             <div class="col=12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Ремонтные чипы: {{ $college_balance }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Ремонтные чипы:
+                                    {{ $college_balance }}</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-header">Улучшения колледжа</div>
-                    <ul class="list-group list-group-flush h-100 justify-content-between">
-                        @foreach ($college_improvements_list as $improvement)
-                            <li class="list-group-item align-items-center h-100">
-                                <div class="row align-items-center h-100">
-                                    <div class="col-auto col-md">
-                                        <p class="mb-0">Название: {{ $improvement['name'] }}</p>
-                                        <small>Краткое описание: Даёт коэффициент x{{ $improvement['points_bonus'] }} к студентам, которые были привлечены колледжем.</small>
-                                        <br>
-                                        <small>Описание: {{ $improvement['description'] }}</small>
-                                    </div>
-                                    @if (in_array($improvement['id'], $college_improvements_id))
-                                        <div class="col-12 col-md-auto mt-3 mt-md-0">
-                                            <div class="rounded px-3 py-2 text-bg-success w-100">Куплено</div>
-                                        </div>
-                                    @else
-                                        @auth
-                                            @if (Auth::user()->id == $college['director_id'] or Auth::user()->role_id == 1)
-                                                <div class="col-12 col-md-auto mt-3 mt-md-0">
-                                                    <x-form.index
-                                                        :action="route('colleges.improvements.store', [
-                                                            'college' => $college['id'],
-                                                        ])"
-                                                        method="PUT"
-                                                        btnText="Улучшить за {{ $improvement['cost'] }}"
-                                                        btnType="primary"
-                                                    >
-                                                        <input
-                                                            type="hidden"
-                                                            name="improvement_id"
-                                                            value="{{ $improvement['id'] }}"
-                                                        >
-                                                    </x-form.index>
-                                                </div>
-                                            @endif
-                                        @endauth
-                                    @endif
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
-            <div class="col-md">
                 <div class="card h-100">
                     <div class="card-header">Магазин</div>
                     <ul class="list-group list-group-flush h-100 justify-content-between">
@@ -112,6 +69,52 @@
                                                             type="hidden"
                                                             name="product_id"
                                                             value="{{ $product['id'] }}"
+                                                        >
+                                                    </x-form.index>
+                                                </div>
+                                            @endif
+                                        @endauth
+                                    @endif
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="card h-100">
+                    <div class="card-header">Улучшения колледжа</div>
+                    <ul class="list-group list-group-flush h-100 justify-content-between">
+                        @foreach ($college_improvements_list as $improvement)
+                            <li class="list-group-item align-items-center h-100">
+                                <div class="row align-items-center h-100">
+                                    <div class="col-auto col-md">
+                                        <p class="mb-0">Название: {{ $improvement['name'] }}</p>
+                                        <small>Краткое описание: Даёт коэффициент x{{ $improvement['points_bonus'] }} к
+                                            студентам, которые были привлечены колледжем.</small>
+                                        <br>
+                                        <small>Описание: {{ $improvement['description'] }}</small>
+                                    </div>
+                                    @if (in_array($improvement['id'], $college_improvements_id))
+                                        <div class="col-12 col-md-auto mt-3 mt-md-0">
+                                            <div class="rounded px-3 py-2 text-bg-success w-100">Куплено</div>
+                                        </div>
+                                    @else
+                                        @auth
+                                            @if (Auth::user()->id == $college['director_id'] or Auth::user()->role_id == 1)
+                                                <div class="col-12 col-md-auto mt-3 mt-md-0">
+                                                    <x-form.index
+                                                        :action="route('colleges.improvements.store', [
+                                                            'college' => $college['id'],
+                                                        ])"
+                                                        method="PUT"
+                                                        btnText="Улучшить за {{ $improvement['cost'] }}"
+                                                        btnType="primary"
+                                                    >
+                                                        <input
+                                                            type="hidden"
+                                                            name="improvement_id"
+                                                            value="{{ $improvement['id'] }}"
                                                         >
                                                     </x-form.index>
                                                 </div>
