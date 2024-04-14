@@ -10,7 +10,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $colleges = College::all();
+        $colleges = College::with('balance')->get();
         $teams_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/clubs_votes.php')->json();
 
         foreach ($colleges as &$college) {

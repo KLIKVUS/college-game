@@ -16,7 +16,8 @@
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
-                        <th scope="col">Студены</th>
+                        <th scope="col">Кол-во студентов</th>
+                        <th scope="col">Кол-во чипов</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
@@ -24,6 +25,7 @@
                         <tr>
                             <td>Команда №{{ $college['name'] }}</td>
                             <td>{{ $college['points'] }}</td>
+                            <td>{{ $college['balance']['balance'] }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -35,7 +37,8 @@
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
-                        <th scope="col">Студены</th>
+                        <th scope="col">Кол-во студентов</th>
+                        <th scope="col">Кол-во чипов</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
@@ -43,6 +46,7 @@
                         <tr>
                             <td>Команда №{{ $college['name'] }}</td>
                             <td>{{ $college['points'] }}</td>
+                            <td>{{ $college['balance']['balance'] }}</td>
                         </tr>
                     @endforeach
                 </tbody>

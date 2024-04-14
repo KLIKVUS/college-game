@@ -16,8 +16,8 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ $college['name'] }}</h5>
                             <p class="card-text">Директор: {{ $college['director']['name'] }}</p>
-                            <span class="badge text-bg-secondary fs-6">Студены: {{ $teams_points[$college['team_id']] }}</span>
-                            <span class="badge text-bg-secondary fs-6">Студены * бонус: {{ $teams_points[$college['team_id']] + $teams_points[$college['team_id']] * $college->improvementsBonus }}</span>
+                            <span class="badge text-bg-secondary fs-6">Студенты: {{ $teams_points[$college['team_id']] }}</span>
+                            <span class="badge text-bg-secondary fs-6">Коэффициент: {{ $college->improvementsBonus }}</span>
                             <span class="badge text-bg-secondary fs-6">Ремонтные чипы: {{ $college['balance']['balance'] }}</span>
                         </div>
                         <a

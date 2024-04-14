@@ -24,10 +24,10 @@
                         <p>Директор: {{ $college_director_name }}</p>
                         <div class="row g-1">
                             <div class="col-12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Студены: {{ $team_points }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Студенты: {{ $team_points }}</span>
                             </div>
                             <div class="col-12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Студены * бонус: {{ $team_points + $team_points * $college->improvementsBonus }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Коэффициент: {{ $college->improvementsBonus }}</span>
                             </div>
                             <div class="col=12 col-md-auto">
                                 <span class="badge text-bg-secondary fs-6 w-100">Ремонтные чипы: {{ $college_balance }}</span>
@@ -44,10 +44,10 @@
                             <li class="list-group-item align-items-center h-100">
                                 <div class="row align-items-center h-100">
                                     <div class="col-auto col-md">
-                                        <p class="mb-0">{{ $improvement['name'] }}</p>
-                                        <small>Даёт боонус x{{ $improvement['points_bonus'] }} к очкам, которые были получены командой.</small>
+                                        <p class="mb-0">Название: {{ $improvement['name'] }}</p>
+                                        <small>Краткое описание: Даёт коэффициент x{{ $improvement['points_bonus'] }} к студентам, которые были привлечены колледжем.</small>
                                         <br>
-                                        <small>{{ $improvement['description'] }}</small>
+                                        <small>Описание: {{ $improvement['description'] }}</small>
                                     </div>
                                     @if (in_array($improvement['id'], $college_improvements_id))
                                         <div class="col-12 col-md-auto mt-3 mt-md-0">
@@ -89,8 +89,8 @@
                             <li class="list-group-item align-items-center h-100">
                                 <div class="row align-items-center h-100">
                                     <div class="col-auto col-md">
-                                        <p class="mb-0">{{ $product['name'] }}</p>
-                                        <small>{{ $product['description'] }}</small>
+                                        <p class="mb-0">Название: {{ $product['name'] }}</p>
+                                        <small>Описание: {{ $product['description'] }}</small>
                                     </div>
                                     @if (in_array($product['id'], $college_purchase_id))
                                         <div class="col-12 col-md-auto mt-3 mt-md-0">
