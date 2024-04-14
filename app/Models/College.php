@@ -79,6 +79,8 @@ class College extends Model
         return [
             'active' => ['nullable', 'boolean'],
             'name' => ['required', 'string'],
+            'team_id' => ['required', 'integer'],
+            'director_name' => ['required', 'string'],
         ];
     }
 }

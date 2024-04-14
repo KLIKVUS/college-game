@@ -12,14 +12,14 @@
                 
                 <div class="mb-3 col-3">
                     <label for="team_id" class="form-label">ID команды колледжа:</label>
-                    <input type="number" name="team_id" value="{{ old('team_id') ?: $college->name ?? '' }}" class="form-control"
+                    <input type="number" name="team_id" value="{{ old('team_id') ?: $college->team_id ?? '' }}" class="form-control"
                         id="team_id" required>
                 </div>
 
                 <div class="mb-3 col-3">
                     <label for="director_name" class="form-label">ФИО директора:</label>
                     <input type="text" name="director_name"
-                        value="{{ old('director_name') ?: $college->director_name ?? '' }}" class="form-control"
+                        value="{{ old('director_name') ?: $college->director->name ?? '' }}" class="form-control"
                         id="director_name" required>
                 </div>
             </div>

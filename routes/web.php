@@ -37,8 +37,8 @@ Route::prefix('colleges')->as('colleges.')->group(function () {
         Route::get('/create', [CollegeController::class, 'create'])->name('create');
         Route::post('/', [CollegeController::class, 'store'])->name('store');
 
-        // Route::get('/{college}/edit', [CollegeController::class, 'edit'])->name('edit');
-        // Route::put('/{college}', [CollegeController::class, 'update'])->name('update');
+        Route::get('/{college}/edit', [CollegeController::class, 'edit'])->name('edit');
+        Route::put('/{college}', [CollegeController::class, 'update'])->name('update');
 
         Route::delete('/{college}', [CollegeController::class, 'destroy'])->name('destroy');
     });

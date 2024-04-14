@@ -92,7 +92,7 @@ class CollegeController extends Controller
 
         $college_balance_log = CollegeBalanceLog::query()->where('college_id', $college->id)->get()->toArray();
 
-        $team_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/club_votes.php', ['CLUB_ID'=>$college['team_id']])->json();
+        $team_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/club_votes.php', ['CLUB_ID' => $college['team_id']])->json();
 
         return view('pages.colleges.show', compact(
             'college',
@@ -112,7 +112,7 @@ class CollegeController extends Controller
      */
     public function edit(College $college)
     {
-        //
+        return view('pages.colleges.edit', compact('college'));
     }
 
     /**
@@ -120,7 +120,15 @@ class CollegeController extends Controller
      */
     public function update(Request $request, College $college)
     {
-        //
+        $validated = $request->validate(College::getUpdateRules());
+
+        $college->update([
+            'name' => $validated['name'],
+            'team_id' => $validated['team_id'],
+        ]);
+        User::query()->find($college->director_id)->update(['name' => $validated['director_name']]);
+
+        return redirect()->route('colleges.show', ['college' => $college->id]);
     }
 
     /**

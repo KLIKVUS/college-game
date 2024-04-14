@@ -85,7 +85,10 @@
             <div class="col-md-6">
                 <div class="card h-100">
                     <div class="card-header">Здания колледжа</div>
-                    <ul class="list-group list-group-flush justify-content-between overflow-y-auto" style="height: 25rem">
+                    <ul
+                        class="list-group list-group-flush justify-content-between overflow-y-auto"
+                        style="height: 25rem"
+                    >
                         @foreach ($college_improvements_list as $improvement)
                             <li class="list-group-item align-items-center h-100">
                                 <div class="row align-items-center h-100">
@@ -131,7 +134,10 @@
             <div class="col-md-6">
                 <div class="card h-100">
                     <div class="card-header">История начисления/списания чипов</div>
-                    <ul class="list-group list-group-flush justify-content-between overflow-y-auto" style="height: 25rem">
+                    <ul
+                        class="list-group list-group-flush justify-content-between overflow-y-auto"
+                        style="height: 25rem"
+                    >
                         @foreach ($college_balance_log as $log)
                             <li class="list-group-item align-items-center h-100">
                                 <div class="row align-items-center h-100">
@@ -217,6 +223,7 @@
 
         @auth
             @if (Auth::user()->role_id == 1)
+                <a href="{{ route('colleges.edit', ['college'=>$college->id]) }}" class="btn btn-primary w-100 mb-3">Изменить колледж</a>
                 <x-form.index
                     :action="route('colleges.destroy', ['college' => $college['id']])"
                     method="DELETE"
