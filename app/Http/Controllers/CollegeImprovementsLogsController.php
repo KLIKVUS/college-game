@@ -32,7 +32,7 @@ class CollegeImprovementsLogsController extends Controller
 
         CollegeImprovementsLogs::query()->create($validated);
 
-        alert('Улучшение произведено успешно.');
+        alert('Здание куплено успешно.');
         return redirect()->route('colleges.show', ['college' => $college->id]);
     }
 }

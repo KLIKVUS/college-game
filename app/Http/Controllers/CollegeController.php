@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\College;
 use App\Models\CollegeBalance;
+use App\Models\CollegeBalanceLog;
 use App\Models\CollegeImprovements;
 use App\Models\CollegeImprovementsLogs;
 use App\Models\StoreProducts;
@@ -89,6 +90,8 @@ class CollegeController extends Controller
         $tomorrow_date = Carbon::tomorrow()->format('Y-m-d') . ' 00:00:00';
         $college_purchase_id = StorePurchaseLog::query()->where('college_id', $college->id)->where('created_at', '>=', $today_date)->where('created_at', '<=', $tomorrow_date)->pluck('product_id')->toArray();
 
+        $college_balance_log = CollegeBalanceLog::query()->where('college_id', $college->id)->get()->toArray();
+
         $team_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/club_votes.php', ['CLUB_ID'=>$college['team_id']])->json();
 
         return view('pages.colleges.show', compact(
@@ -100,6 +103,7 @@ class CollegeController extends Controller
             'college_improvements_list',
             'college_improvements_id',
             'team_points',
+            'college_balance_log',
         ));
     }
 

@@ -9,6 +9,7 @@
     'store_products' => [],
     'college_purchase_id' => [],
     'team_points' => null,
+    'college_balance_log' => [],
 ])
 
 @section('page.title', $college ? $college['name'] : _('Страница колледжа'))
@@ -81,10 +82,10 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-6">
                 <div class="card h-100">
-                    <div class="card-header">Улучшения колледжа</div>
-                    <ul class="list-group list-group-flush h-100 justify-content-between">
+                    <div class="card-header">Здания колледжа</div>
+                    <ul class="list-group list-group-flush justify-content-between overflow-y-auto" style="height: 25rem">
                         @foreach ($college_improvements_list as $improvement)
                             <li class="list-group-item align-items-center h-100">
                                 <div class="row align-items-center h-100">
@@ -108,7 +109,7 @@
                                                             'college' => $college['id'],
                                                         ])"
                                                         method="PUT"
-                                                        btnText="Улучшить за {{ $improvement['cost'] }}"
+                                                        btnText="Построить за {{ $improvement['cost'] }}"
                                                         btnType="primary"
                                                     >
                                                         <input
@@ -124,6 +125,32 @@
                                 </div>
                             </li>
                         @endforeach
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">История начисления/списания чипов</div>
+                    <ul class="list-group list-group-flush justify-content-between overflow-y-auto" style="height: 25rem">
+                        @foreach ($college_balance_log as $log)
+                            <li class="list-group-item align-items-center h-100">
+                                <div class="row align-items-center h-100">
+                                    <div class="col-auto col-md">
+                                        <p class="mb-0">Тип операции:
+                                            {{ $log['operation_type'] ? 'списание' : 'начисление' }}</p>
+                                        <small>Кол-во чипов: {{ $log['sum'] }}</small>
+                                        <br>
+                                        <small>Причина: {{ $log['reason'] }}</small>
+                                    </div>
+                                </div>
+                            </li>
+                        @endforeach
+
+                        @if (empty($college_balance_log))
+                            <li class="list-group-item align-items-center h-100">
+                                <p>Сейчас тут пусто, но совсем скоро вы все увидите )</p>
+                            </li>
+                        @endif
                     </ul>
                 </div>
             </div>
