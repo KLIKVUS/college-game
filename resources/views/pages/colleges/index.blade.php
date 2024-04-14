@@ -19,7 +19,7 @@
                             <div class="row g-1">
                                 <div class="col-12 col-md-auto">
                                     <span class="badge text-bg-secondary fs-6">Студенты:
-                                        {{ $teams_points[$college['team_id']] }}</span>
+                                        {{ array_key_exists($college['team_id'], $teams_points) ? intval($teams_points[$college['team_id']]) : 0 }}</span>
                                 </div>
                                 <div class="col-12 col-md-auto">
                                     <span class="badge text-bg-secondary fs-6">Коэффициент:
