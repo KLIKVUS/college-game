@@ -16,9 +16,20 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ $college['name'] }}</h5>
                             <p class="card-text">Директор: {{ $college['director']['name'] }}</p>
-                            <span class="badge text-bg-secondary fs-6">Студенты: {{ $teams_points[$college['team_id']] }}</span>
-                            <span class="badge text-bg-secondary fs-6">Коэффициент: {{ $college->improvementsBonus }}</span>
-                            <span class="badge text-bg-secondary fs-6">Ремонтные чипы: {{ $college['balance']['balance'] }}</span>
+                            <div class="row g-1">
+                                <div class="col-12 col-md-auto">
+                                    <span class="badge text-bg-secondary fs-6">Студенты:
+                                        {{ $teams_points[$college['team_id']] }}</span>
+                                </div>
+                                <div class="col-12 col-md-auto">
+                                    <span class="badge text-bg-secondary fs-6">Коэффициент:
+                                        {{ $college->improvementsBonus }}</span>
+                                </div>
+                                <div class="col-12 col-md-auto">
+                                    <span class="badge text-bg-secondary fs-6">Ремонтные чипы:
+                                        {{ $college['balance']['balance'] }}</span>
+                                </div>
+                            </div>
                         </div>
                         <a
                             href="{{ route('colleges.show', ['college' => $college['id']]) }}"
