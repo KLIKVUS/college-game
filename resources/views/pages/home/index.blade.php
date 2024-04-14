@@ -12,7 +12,7 @@
     <div class="row">
         <div class="col col-md-6">
             <h3>Общий рейтинг</h3>
-            <table class="table table-striped table-sm">
+            <table class="table table-sm">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
@@ -29,11 +29,18 @@
                         </tr>
                     @endforeach
                 </tbody>
+                <tfoot class="table-group-divider">
+                    <tr class="table-info">
+                        <td>Итоги:</td>
+                        <td>{{ $colleges_points_rating->sum('points') }}</td>
+                        <td>{{ $colleges_points_rating->sum('balance.balance') }}</td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
         <div class="col col-md-6">
             <h3>Рейтинг с коэффициентом</h3>
-            <table class="table table-striped table-sm">
+            <table class="table table-sm">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
@@ -50,13 +57,20 @@
                         </tr>
                     @endforeach
                 </tbody>
+                <tfoot class="table-group-divider">
+                    <tr class="table-info">
+                        <td>Итоги:</td>
+                        <td>{{ $colleges_points_with_bonus_rating->sum('points') }}</td>
+                        <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') }}</td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
         @auth
             @if (Auth::user()->role_id == 1)
                 <div class="col-12 mt-5">
                     <h3>Таблица аккаунтов</h3>
-                    <table class="table table-striped table-sm">
+                    <table class="table table-sm">
                         <thead>
                             <tr>
                                 <th scope="col">#</th>
