@@ -24,13 +24,13 @@
                         <p>Директор: {{ $college_director_name }}</p>
                         <div class="row g-1">
                             <div class="col-12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Очки: {{ $team_points }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Студены: {{ $team_points }}</span>
                             </div>
                             <div class="col-12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Очки * бонус: {{ $team_points + $team_points * $college->improvementsBonus }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Студены * бонус: {{ $team_points + $team_points * $college->improvementsBonus }}</span>
                             </div>
                             <div class="col=12 col-md-auto">
-                                <span class="badge text-bg-secondary fs-6 w-100">Баланс: {{ $college_balance }}</span>
+                                <span class="badge text-bg-secondary fs-6 w-100">Ремонтные чипы: {{ $college_balance }}</span>
                             </div>
                         </div>
                     </div>
@@ -128,7 +128,7 @@
                 @if (Auth::user()->role_id == 1 or Auth::user()->role_id == 2)
                     <div class="col-md">
                         <div class="card h-100">
-                            <div class="card-header text-bg-danger">Управление балансом</div>
+                            <div class="card-header text-bg-danger">Управление ремонтными чипами</div>
                             <div class="card-body">
                                 <x-error.list />
                                 <x-form.index
@@ -175,7 +175,7 @@
                                             id="reason"
                                             name="reason"
                                         >
-                                        <div class="form-text">Пример: За успешно пройденной задание</div>
+                                        <div class="form-text">Пример: За успешно пройденное задание</div>
                                     </div>
                                 </x-form.index>
                             </div>

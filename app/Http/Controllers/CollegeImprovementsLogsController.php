@@ -24,7 +24,7 @@ class CollegeImprovementsLogsController extends Controller
         $college_balance = CollegeBalance::query()->where('college_id', '=', $college->id)->first();
 
         if ($college_balance->balance < $purchased_improvements->cost) {
-            alert('Недостаточно средств на балансе.', 'warning');
+            alert('Недостаточно ремонтных чипов.', 'warning');
             return redirect()->route('colleges.show', ['college' => $college->id]);
         }
 

@@ -11,12 +11,12 @@
 @section('content')
     <div class="row">
         <div class="col col-md-6">
-            <h3>Рейтинг по очкам без умножения на бонус</h3>
+            <h3>Общий рейтинг</h3>
             <table class="table table-striped table-sm">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
-                        <th scope="col">Очки</th>
+                        <th scope="col">Студены</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
@@ -30,12 +30,12 @@
             </table>
         </div>
         <div class="col col-md-6">
-            <h3>Рейтинг по очкам c умножением на бонус</h3>
+            <h3>Рейтинг с коэффициентом</h3>
             <table class="table table-striped table-sm">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
-                        <th scope="col">Очки</th>
+                        <th scope="col">Студены</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
