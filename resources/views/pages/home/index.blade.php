@@ -15,16 +15,14 @@
             <table class="table table-striped table-sm">
                 <thead>
                     <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">Название колледжа</th>
+                        <th scope="col">Номер команды</th>
                         <th scope="col">Очки</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
                     @foreach ($colleges_points_rating as $key => $college)
                         <tr>
-                            <th scope="row">{{ $key + 1 }}</th>
-                            <td>{{ $college['name'] }}</td>
+                            <td>Команда №{{ $college['name'] }}</td>
                             <td>{{ $college['points'] }}</td>
                         </tr>
                     @endforeach
@@ -36,16 +34,14 @@
             <table class="table table-striped table-sm">
                 <thead>
                     <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">Название колледжа</th>
+                        <th scope="col">Номер команды</th>
                         <th scope="col">Очки</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
                     @foreach ($colleges_points_with_bonus_rating as $key => $college)
                         <tr>
-                            <th scope="row">{{ $key + 1 }}</th>
-                            <td>{{ $college['name'] }}</td>
+                            <td>Команда №{{ $college['name'] }}</td>
                             <td>{{ $college['points'] }}</td>
                         </tr>
                     @endforeach
