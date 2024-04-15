@@ -11,7 +11,7 @@ class HomeController extends Controller
     public function index()
     {
         $colleges = College::with('balance')->where('boss', 0)->get();
-        $teams_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/clubs_votes.php')->json();
+        $teams_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/clubs_votes.php')->json() ?: [];
 
         foreach ($colleges as &$college) {
             $college['points'] = array_key_exists($college['team_id'], $teams_points) ? intval($teams_points[$college['team_id']]) : 0;
