@@ -21,6 +21,5 @@ custom scrollbar
 
 
 body {
-    overflow: hidden;
     background: center / 200% no-repeat url("../images/bg.png");
 }
