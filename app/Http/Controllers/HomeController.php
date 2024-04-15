@@ -18,8 +18,10 @@ class HomeController extends Controller
         }
 
         $college_boss = College::with('balance')->where('boss', 1)->first();
-        $college_boss['points'] = array_key_exists($college_boss['team_id'], $teams_points) ? intval($teams_points[$college_boss['team_id']]) : 0;
-        $college_boss['points_with_bonus'] = $college_boss->points + $college_boss->points * $college_boss->improvementsBonus;
+        if ($college_boss) {
+            $college_boss['points'] = array_key_exists($college_boss['team_id'], $teams_points) ? intval($teams_points[$college_boss['team_id']]) : 0;
+            $college_boss['points_with_bonus'] = $college_boss->points + $college_boss->points * $college_boss->improvementsBonus;
+        }
 
         $colleges_points_rating = collect($colleges->toArray())->sortByDesc('points');
         $colleges_points_with_bonus_rating = collect($colleges)->sortByDesc(function ($college) {

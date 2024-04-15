@@ -35,4 +35,14 @@ class CollegeImprovementsLogsController extends Controller
         alert('Здание куплено успешно.');
         return redirect()->route('colleges.show', ['college' => $college->id]);
     }
+
+    public function disable_college_improvement(College $college, CollegeImprovementsLogs $college_improvement)
+    {
+        dd($college_improvement->toArray());
+
+        $college_improvement->update(['active' => false]);
+        // dd(CollegeImprovementsLogs::query()->find(1)->toArray());
+
+        return redirect()->route('colleges.show', ['college' => $college->id]);
+    }
 }

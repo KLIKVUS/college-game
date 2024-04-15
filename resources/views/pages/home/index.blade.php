@@ -40,11 +40,13 @@
                         <td>{{ $colleges_points_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_rating->sum('balance.balance') }}</td>
                     </tr>
-                    <tr class="table-group-divider table-warning">
-                        <td>{{ $college_boss->name }}</td>
-                        <td>{{ $college_boss->points }}</td>
-                        <td>{{ $college_boss->balance->balance }}</td>
-                    </tr>
+                    @if (!empty($college_boss))
+                        <tr class="table-group-divider table-warning">
+                            <td>{{ $college_boss->name }}</td>
+                            <td>{{ $college_boss->points }}</td>
+                            <td>{{ $college_boss->balance->balance }}</td>
+                        </tr>
+                    @endif
                 </tfoot>
             </table>
         </div>
@@ -77,11 +79,13 @@
                         <td>{{ $colleges_points_with_bonus_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') }}</td>
                     </tr>
-                    <tr class="table-group-divider table-warning">
-                        <td>{{ $college_boss->name }}</td>
-                        <td>{{ $college_boss->points_with_bonus }}</td>
-                        <td>{{ $college_boss->balance->balance }}</td>
-                    </tr>
+                    @if (!empty($college_boss))
+                        <tr class="table-group-divider table-warning">
+                            <td>{{ $college_boss->name }}</td>
+                            <td>{{ $college_boss->points_with_bonus }}</td>
+                            <td>{{ $college_boss->balance->balance }}</td>
+                        </tr>
+                    @endif
                 </tfoot>
             </table>
         </div>

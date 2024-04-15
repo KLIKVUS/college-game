@@ -41,6 +41,10 @@ Route::prefix('colleges')->as('colleges.')->group(function () {
         Route::put('/{college}', [CollegeController::class, 'update'])->name('update');
 
         Route::delete('/{college}', [CollegeController::class, 'destroy'])->name('destroy');
+
+        Route::prefix('/{college}/improvements')->as('improvements.')->group(function () {
+            Route::post('/{improvement}/disable', [CollegeImprovementsLogsController::class, 'disable_college_improvement'])->name('disable');
+        });
     });
 
     Route::middleware(['auth', 'user-access:1,2'])->group(function () {

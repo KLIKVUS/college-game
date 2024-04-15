@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('college_improvements_log', function (Blueprint $table) {
             $table->id();
+            $table->boolean('active')->default(true);
 
             $table->foreignId('improvement_id')->constrained('college_improvements')->cascadeOnDelete();
             $table->foreignId('college_id')->constrained('colleges')->cascadeOnDelete();
