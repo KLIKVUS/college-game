@@ -1,5 +1,5 @@
 <header>
-    <nav class="navbar navbar-expand-md px-1">
+    <nav class="navbar navbar-expand-md bg-light-subtle px-1">
         <div class="container">
             <a href="{{ route('home.index') }}" class="navbar-brand">{{ config('app.name') }}</a>
 

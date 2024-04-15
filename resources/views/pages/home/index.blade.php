@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col col-md-6">
             <h3>Общий рейтинг</h3>
-            <table class="table align-middle">
+            <table class="table table-responsive overflow-hidden rounded-2 align-middle">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
@@ -80,7 +80,7 @@
         </div>
         <div class="col col-md-6">
             <h3>Рейтинг с коэффициентом</h3>
-            <table class="table">
+            <table class="table table-responsive overflow-hidden rounded-2 align-middle">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>

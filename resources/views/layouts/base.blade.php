@@ -39,7 +39,7 @@
 
     @include('includes.header')
 
-    <main class="flex-grow-1">
+    <main class="flex-grow-1 text-light">
         <div class="container py-3">
             @yield('content')
         </div>

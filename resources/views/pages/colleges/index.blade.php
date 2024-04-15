@@ -42,7 +42,7 @@
                                 </div>
                                 <a
                                     href="{{ route('colleges.show', ['college' => $college['id']]) }}"
-                                    class="card-body text-bg-primary nav-link text-center fw-bold rounded-bottom"
+                                    class="card-body text-bg-primary nav-link text-center fw-bold rounded-bottom rounded-start-0"
                                 >Подробнее</a>
                             </div>
                         </div>

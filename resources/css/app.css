@@ -1,4 +1,4 @@
-/* custom scrollbar */
+custom scrollbar
 ::-webkit-scrollbar {
     width: 20px;
     background: transparent;
@@ -21,6 +21,6 @@
 
 
 body {
-    overflow: overlay;
-    /* background: url("../images/bg.png") fixed center; */
+    overflow: hidden;
+    background: center / 200% no-repeat url("../images/bg.png");
 }
