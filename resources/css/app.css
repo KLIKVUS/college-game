@@ -22,5 +22,5 @@
 
 body {
     overflow: overlay;
-    background: url("../images/bg.png") fixed center;
+    /* background: url("../images/bg.png") fixed center; */
 }
