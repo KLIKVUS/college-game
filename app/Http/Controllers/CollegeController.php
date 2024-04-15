@@ -83,7 +83,7 @@ class CollegeController extends Controller
         $college_director_name = $college->director['name'];
         $college_balance = $college->balance['balance'];
         $college_improvements_list = CollegeImprovements::all();
-        $college_improvements_id = CollegeImprovementsLogs::query()->where('college_id', $college->id)->where('active', true)->pluck('id', 'improvement_id')->toArray();
+        $college_improvements_id = CollegeImprovementsLogs::query()->where('college_id', $college->id)->where('active', true)->pluck('improvement_id', 'id')->toArray();
         $store_products = StoreProducts::all();
 
         $today_date = Carbon::today()->format('Y-m-d') . ' 00:00:00';
