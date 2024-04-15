@@ -12,8 +12,10 @@
 @section('content')
     <div class="row">
         <div class="col col-md-6">
-            <h3>Общий рейтинг</h3>
-            <table class="table table-responsive overflow-hidden rounded-2 align-middle">
+            <table class="table table-responsive overflow-hidden rounded-2 align-middle caption-top">
+                <caption class="text-bg-primary px-2">
+                    <h3>Общий рейтинг</h3>
+                </caption>
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
@@ -79,8 +81,10 @@
             </table>
         </div>
         <div class="col col-md-6">
-            <h3>Рейтинг с коэффициентом</h3>
-            <table class="table table-responsive overflow-hidden rounded-2 align-middle">
+            <table class="table table-responsive overflow-hidden rounded-2 align-middle caption-top">
+                <caption class="text-bg-primary px-2">
+                    <h3>Рейтинг с коэффициентом</h3>
+                </caption>
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
