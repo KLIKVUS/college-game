@@ -216,7 +216,7 @@
                                                         <x-form.index
                                                             :action="route('colleges.improvements.disable', [
                                                                 'college' => $college['id'],
-                                                                'improvement' => (int)array_search(
+                                                                'improvement' => array_search(
                                                                     $improvement['id'],
                                                                     $college_improvements_id,
                                                                 ),

@@ -36,12 +36,11 @@ class CollegeImprovementsLogsController extends Controller
         return redirect()->route('colleges.show', ['college' => $college->id]);
     }
 
-    public function disable_college_improvement(College $college, CollegeImprovementsLogs $college_improvement)
+    public function disable_college_improvement(College $college, int $college_improvement_id)
     {
-        dd($college_improvement->toArray());
-
-        $college_improvement->update(['active' => false]);
-        // dd(CollegeImprovementsLogs::query()->find(1)->toArray());
+        CollegeImprovementsLogs::query()->find($college_improvement_id)->update([
+            'active' => false,
+        ]);
 
         return redirect()->route('colleges.show', ['college' => $college->id]);
     }
