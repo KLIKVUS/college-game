@@ -26,6 +26,10 @@ class CollegeController extends Controller
         $colleges = College::with('balance', 'director')->get();
         $teams_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/clubs_votes.php')->json();
 
+        foreach ($teams_points as &$value) {
+            $value = $value * 0.1;
+        }
+
         return view('pages.colleges.index', compact('colleges', 'teams_points'));
     }
 
@@ -93,6 +97,7 @@ class CollegeController extends Controller
         $college_balance_log = CollegeBalanceLog::query()->where('college_id', $college->id)->get()->toArray();
 
         $team_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/club_votes.php', ['CLUB_ID' => $college['team_id']])->json();
+        $team_points = $team_points * 0.1;
 
         return view('pages.colleges.show', compact(
             'college',

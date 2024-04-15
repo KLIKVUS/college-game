@@ -52,7 +52,7 @@ class College extends Model
 
     public function improvements(): BelongsToMany
     {
-        return $this->belongsToMany(CollegeImprovements::class, 'college_improvements_log', 'college_id', 'improvement_id');
+        return $this->belongsToMany(CollegeImprovements::class, 'college_improvements_log', 'college_id', 'improvement_id')->wherePivot('active', true);
     }
     public function improvementsBonus(): Attribute
     {

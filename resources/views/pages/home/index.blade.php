@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col col-md-6">
             <h3>Общий рейтинг</h3>
-            <table class="table table-sm">
+            <table class="table align-middle">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
@@ -25,7 +25,16 @@
                     @foreach ($colleges_points_rating as $key => $college)
                         <tr>
                             <td>
-                                <a href="{{ route('colleges.show', ['college' => $college['id']]) }}">
+                                <img
+                                    src="https://api.dicebear.com/8.x/icons/svg?seed=Kiki{{ $college['id'] }}&scale=80&radius=50"
+                                    alt="college avatar"
+                                    class="rounded-circle me-2"
+                                    style="width: 2.5rem; height: 2.5rem;"
+                                >
+                                <a
+                                    href="{{ route('colleges.show', ['college' => $college['id']]) }}"
+                                    class="link-underline link-underline-opacity-0"
+                                >
                                     №{{ $college['name'] }}
                                 </a>
                             </td>
@@ -35,16 +44,35 @@
                     @endforeach
                 </tbody>
                 <tfoot class="table-group-divider">
-                    <tr class="table-info">
+                    <tr>
                         <td class="fw-bold">Итоги команд:</td>
                         <td>{{ $colleges_points_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_rating->sum('balance.balance') }}</td>
                     </tr>
                     @if (!empty($college_boss))
-                        <tr class="table-group-divider table-warning">
-                            <td>{{ $college_boss->name }}</td>
+                        <tr class="table-group-divider table-secondary">
+                            <td>
+                                <img
+                                    src="https://api.dicebear.com/8.x/icons/svg?seed=Kiki{{ $college_boss->id }}&scale=80&radius=50"
+                                    alt="college avatar"
+                                    class="rounded-circle me-2"
+                                    style="width: 2.5rem; height: 2.5rem;"
+                                >
+                                <a
+                                    href="{{ route('colleges.show', ['college' => $college_boss->id]) }}"
+                                    class="link-underline link-underline-opacity-0"
+                                >
+                                    Босс команд: {{ $college_boss->name }}
+                                </a>
+                            </td>
                             <td>{{ $college_boss->points }}</td>
                             <td>{{ $college_boss->balance->balance }}</td>
+                        </tr>
+                        <tr class="table-group-divider ">
+                            <td class="fw-bold">Общие итоги:</td>
+                            <td>{{ $colleges_points_rating->sum('points') + $college_boss->points }}</td>
+                            <td>{{ $colleges_points_rating->sum('balance.balance') + $college_boss->balance->balance }}
+                            </td>
                         </tr>
                     @endif
                 </tfoot>
@@ -52,7 +80,7 @@
         </div>
         <div class="col col-md-6">
             <h3>Рейтинг с коэффициентом</h3>
-            <table class="table table-sm">
+            <table class="table">
                 <thead>
                     <tr>
                         <th scope="col">Номер команды</th>
@@ -64,7 +92,16 @@
                     @foreach ($colleges_points_with_bonus_rating as $key => $college)
                         <tr>
                             <td>
-                                <a href="{{ route('colleges.show', ['college' => $college->id]) }}">
+                                <img
+                                    src="https://api.dicebear.com/8.x/icons/svg?seed=Kiki{{ $college['id'] }}&scale=80&radius=50"
+                                    alt="college avatar"
+                                    class="rounded-circle me-2"
+                                    style="width: 2.5rem; height: 2.5rem;"
+                                >
+                                <a
+                                    href="{{ route('colleges.show', ['college' => $college->id]) }}"
+                                    class="link-underline link-underline-opacity-0"
+                                >
                                     №{{ $college['name'] }}
                                 </a>
                             </td>
@@ -74,16 +111,35 @@
                     @endforeach
                 </tbody>
                 <tfoot class="table-group-divider">
-                    <tr class="table-info">
+                    <tr>
                         <td class="fw-bold">Итоги команд:</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') }}</td>
                     </tr>
                     @if (!empty($college_boss))
-                        <tr class="table-group-divider table-warning">
-                            <td>{{ $college_boss->name }}</td>
+                        <tr class="table-group-divider table-secondary">
+                            <td>
+                                <img
+                                    src="https://api.dicebear.com/8.x/icons/svg?seed=Kiki{{ $college_boss->id }}&scale=80&radius=50"
+                                    alt="college avatar"
+                                    class="rounded-circle me-2"
+                                    style="width: 2.5rem; height: 2.5rem;"
+                                >
+                                <a
+                                    href="{{ route('colleges.show', ['college' => $college_boss->id]) }}"
+                                    class="link-underline link-underline-opacity-0"
+                                >
+                                    Босс команд: {{ $college_boss->name }}
+                                </a>
+                            </td>
                             <td>{{ $college_boss->points_with_bonus }}</td>
                             <td>{{ $college_boss->balance->balance }}</td>
+                        </tr>
+                        <tr class="table-group-divider ">
+                            <td class="fw-bold">Общие итоги:</td>
+                            <td>{{ $colleges_points_with_bonus_rating->sum('points') + $college_boss->points }}</td>
+                            <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') + $college_boss->balance->balance }}
+                            </td>
                         </tr>
                     @endif
                 </tfoot>
