@@ -59,7 +59,7 @@ class College extends Model
         $improvements = $this->improvements()->get();
 
         return Attribute::make(
-            get: fn () => $improvements->sum('points_bonus'),
+            get: fn () => $improvements->sum('points_bonus') + 0.1,
         );
     }
 
