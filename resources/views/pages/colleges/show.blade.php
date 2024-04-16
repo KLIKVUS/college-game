@@ -175,6 +175,8 @@
                                         <small>Кол-во чипов: {{ $log['sum'] }}</small>
                                         <br>
                                         <small>Причина: {{ $log['reason'] }}</small>
+                                        <br>
+                                        <small>Дата: {{ $log->created_at->format('d.m.y') }}</small>
                                     </div>
                                 </div>
                             </li>

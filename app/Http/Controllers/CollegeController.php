@@ -90,7 +90,7 @@ class CollegeController extends Controller
         $tomorrow_date = Carbon::tomorrow()->format('Y-m-d') . ' 00:00:00';
         $college_purchase_id = StorePurchaseLog::query()->where('college_id', $college->id)->where('created_at', '>=', $today_date)->where('created_at', '<=', $tomorrow_date)->pluck('product_id')->toArray();
 
-        $college_balance_log = CollegeBalanceLog::query()->where('college_id', $college->id)->get()->toArray();
+        $college_balance_log = CollegeBalanceLog::query()->where('college_id', $college->id)->orderByDesc('created_at')->get();
 
         $team_points = Http::acceptJson()->get('https://xn----7sbajhi4aqkhrn0e6d.xn--p1ai/admin_scripts/club_votes.php', ['CLUB_ID' => $college['team_id']])->json();
 
