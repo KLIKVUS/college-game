@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('description');
             $table->double('points_bonus')->nullable()->default(1);
             $table->integer('cost');
+            $table->integer('transaction_limit')->default(1);
 
             $table->timestamps();
         });

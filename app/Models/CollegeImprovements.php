@@ -19,5 +19,6 @@ class CollegeImprovements extends Model
         'description',
         'points_bonus',
         'cost',
+        'transaction_limit',
     ];
 }

@@ -21,7 +21,7 @@ class CollegeImprovementsLogsController extends Controller
             return redirect()->route('colleges.show', ['college' => $college->id]);
         }
 
-        $college_balance = CollegeBalance::query()->where('college_id', '=', $college->id)->first();
+        $college_balance = CollegeBalance::query()->where('college_id', $college->id)->first();
 
         if ($college_balance->balance < $purchased_improvements->cost) {
             alert('Недостаточно ремонтных чипов.', 'warning');

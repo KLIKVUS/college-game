@@ -198,38 +198,31 @@
                         style="height: 25rem"
                     >
                         @foreach ($college_improvements_list as $improvement)
+                            @php
+                                $college_improvement_count =
+                                    array_count_values($college_improvements_id)[$improvement['id']] ?? 0;
+                                $improvement_transaction_limit = $improvement['transaction_limit'];
+                            @endphp
+
                             <li class="list-group-item align-items-center h-100">
                                 <div class="row align-items-center h-100">
                                     <div class="col-auto col-md">
                                         <p class="mb-0">Название: {{ $improvement['name'] }}</p>
+                                        <p class="mb-1">
+                                            {{ $college_improvement_count ? 'Построено: ' . $college_improvement_count . 'шт.' : '' }}
+                                        </p>
                                         <small>Краткое описание: Даёт коэффициент x{{ $improvement['points_bonus'] }} к
                                             студентам, которые были привлечены колледжем.</small>
+                                        <br>
+                                        <small>Лимит: {{ $improvement_transaction_limit }}шт.</small>
                                         <br>
                                         <small>Описание: {{ $improvement['description'] }}</small>
                                     </div>
                                     <div class="col-12 col-lg-auto mt-3 mt-md-0 row flex-column g-2 text-center">
-                                        @if (in_array($improvement['id'], $college_improvements_id))
+                                        @if ($improvement_transaction_limit <= $college_improvement_count)
                                             <div class="col">
-                                                <div class="rounded px-3 py-2 text-bg-success w-100">Куплено</div>
+                                                <div class="rounded px-3 py-2 text-bg-success w-100">Максимум</div>
                                             </div>
-                                            @auth
-                                                @if (Auth::user()->role_id == 1)
-                                                    <div class="col-auto">
-                                                        <x-form.index
-                                                            :action="route('colleges.improvements.disable', [
-                                                                'college' => $college['id'],
-                                                                'improvement' => array_search(
-                                                                    $improvement['id'],
-                                                                    $college_improvements_id,
-                                                                ),
-                                                            ])"
-                                                            method="POST"
-                                                            btnText="Забрать"
-                                                            btnType="danger"
-                                                        />
-                                                    </div>
-                                                @endif
-                                            @endauth
                                         @else
                                             @auth
                                                 @if (Auth::user()->id == $college['director_id'] or Auth::user()->role_id == 1)
@@ -248,6 +241,27 @@
                                                                 value="{{ $improvement['id'] }}"
                                                             >
                                                         </x-form.index>
+                                                    </div>
+                                                @endif
+                                            @endauth
+                                        @endif
+
+                                        @if (in_array($improvement['id'], $college_improvements_id))
+                                            @auth
+                                                @if (Auth::user()->role_id == 1)
+                                                    <div class="col-auto">
+                                                        <x-form.index
+                                                            :action="route('colleges.improvements.disable', [
+                                                                'college' => $college['id'],
+                                                                'improvement' => array_search(
+                                                                    $improvement['id'],
+                                                                    $college_improvements_id,
+                                                                ),
+                                                            ])"
+                                                            method="POST"
+                                                            btnText="Забрать"
+                                                            btnType="danger"
+                                                        />
                                                     </div>
                                                 @endif
                                             @endauth
