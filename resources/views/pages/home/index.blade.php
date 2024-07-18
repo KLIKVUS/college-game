@@ -37,7 +37,7 @@
                                     href="{{ route('colleges.show', ['college' => $college['id']]) }}"
                                     class="link-underline link-underline-opacity-0"
                                 >
-                                    №{{ $college['name'] }}
+                                    {{ $college['name'] }}
                                 </a>
                             </td>
                             <td>{{ $college['points'] }}</td>
@@ -106,7 +106,7 @@
                                     href="{{ route('colleges.show', ['college' => $college->id]) }}"
                                     class="link-underline link-underline-opacity-0"
                                 >
-                                    №{{ $college['name'] }}
+                                    {{ $college['name'] }}
                                 </a>
                             </td>
                             <td>{{ $college['points'] }}</td>
@@ -116,7 +116,7 @@
                 </tbody>
                 <tfoot class="table-group-divider">
                     <tr>
-                        <td class="fw-bold">Итоги команд:</td>
+                        <td class="fw-bold suka">Итоги команд:</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('points') }}</td>
                         <td>{{ $colleges_points_with_bonus_rating->sum('balance.balance') }}</td>
                     </tr>
